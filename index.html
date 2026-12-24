@@ -25,29 +25,25 @@ button { width: 100%; padding: 12px; margin-top: 12px; background: #b8963e; colo
 <div class="card">
 <img src="FF09F756-08C3-426C-82AF-9EC7D032CDDE.png" alt="Logo ICB Brasil">
 <form id="login">
-<input id="email" type="email" placeholder="E-mail" required>
-<input id="senha" type="password" placeholder="Senha" required>
+<input id="senha" type="password" placeholder="Senha de acesso" required>
 <button type="submit">Entrar</button>
 </form>
 <p id="msg"></p>
 </div>
 </main>
 <footer>IGREJA CASA DA BENÇÃO</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const supabase = window.supabase.createClient(
-  "https://fqbqemguqapnxgvpijrw.supabase.co",
-  "sb_publishable_2ee6a1e7XWcP0BAJu4YeMQ_0Sx1iX-D"
-);
-document.getElementById("login").addEventListener("submit", async (e) => {
+const SENHA_DE_ACESSO = "TROQUE-ESTA-SENHA";
+document.getElementById("login").addEventListener("submit", (e) => {
   e.preventDefault();
   const msg = document.getElementById("msg");
-  msg.textContent = "Entrando...";
-  const { error } = await supabase.auth.signInWithPassword({
-    email: document.getElementById("email").value,
-    password: document.getElementById("senha").value
-  });
-  msg.textContent = error ? "E-mail ou senha incorretos." : "Login feito com sucesso.";
+  if (document.getElementById("senha").value === SENHA_DE_ACESSO) {
+    msg.style.color = "#c8e6a0";
+    msg.textContent = "Acesso liberado.";
+  } else {
+    msg.style.color = "#ff8a80";
+    msg.textContent = "Senha incorreta.";
+  }
 });
 </script>
 </body>
