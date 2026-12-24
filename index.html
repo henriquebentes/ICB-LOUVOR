@@ -13,6 +13,7 @@ main { flex: 1; display: flex; align-items: center; justify-content: center; pad
 img { max-width: 180px; display: block; margin: 0 auto 12px; }
 input { width: 100%; box-sizing: border-box; padding: 12px; margin: 8px 0; background: #111; color: #fff; border: 1px solid #555; border-radius: 8px; }
 button { width: 100%; padding: 12px; margin-top: 12px; background: #b8963e; color: #111; border: none; border-radius: 8px; font-weight: bold; }
+#msg { color: #ff8a80; min-height: 20px; text-align: center; }
 </style>
 </head>
 <body>
@@ -23,13 +24,31 @@ button { width: 100%; padding: 12px; margin-top: 12px; background: #b8963e; colo
 <main>
 <div class="card">
 <img src="FF09F756-08C3-426C-82AF-9EC7D032CDDE.png" alt="Logo ICB Brasil">
-<form>
-<input type="email" placeholder="E-mail" required>
-<input type="password" placeholder="Senha" required>
+<form id="login">
+<input id="email" type="email" placeholder="E-mail" required>
+<input id="senha" type="password" placeholder="Senha" required>
 <button type="submit">Entrar</button>
 </form>
+<p id="msg"></p>
 </div>
 </main>
 <footer>IGREJA CASA DA BENÇÃO</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const supabase = window.supabase.createClient(
+  "https://fqbqemguqapnxgvpijrw.supabase.co",
+  "sb_publishable_2ee6a1e7XWcP0BAJu4YeMQ_0Sx1iX-D"
+);
+document.getElementById("login").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById("msg");
+  msg.textContent = "Entrando...";
+  const { error } = await supabase.auth.signInWithPassword({
+    email: document.getElementById("email").value,
+    password: document.getElementById("senha").value
+  });
+  msg.textContent = error ? "E-mail ou senha incorretos." : "Login feito com sucesso.";
+});
+</script>
 </body>
 </html>
